@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>С 8 Марта</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background: radial-gradient(circle at top,
+        #fff0f7,
+        #fbe9f3,
+        #e8f4ff,
+        #f6f1eb);
+
+    font-family:Montserrat,sans-serif;
+    overflow:hidden;
+}
+
+/* ===== 3D Конверт ===== */
+
+.envelope{
+    width:340px;
+    height:220px;
+    background:#e8dcd0;
+    border-radius:14px;
+    position:relative;
+    cursor:pointer;
+
+    box-shadow:
+        0 25px 50px rgba(0,0,0,0.25),
+        inset 0 -5px 20px rgba(255,255,255,0.4);
+
+    transition:1s ease;
+    z-index:3;
+}
+
+.envelope:before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#d8c8b8;
+    clip-path:polygon(0 0,100% 0,50% 60%);
+}
+
+/* 3D открытие */
+
+.envelope.open{
+    transform:
+        translateY(-250px)
+        scale(0.3)
+        rotateX(60deg)
+        rotateZ(15deg);
+
+    opacity:0;
+}
+
+/* ===== Открытка ===== */
+
+.card{
+    position:absolute;
+    width:720px;
+    max-width:92%;
+
+    background:white;
+    padding:60px 40px;
+
+    border-radius:30px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.25),
+        0 0 60px rgba(255,200,230,0.6);
+
+    text-align:center;
+
+    opacity:0;
+    transform:translateY(120px) scale(0.7);
+    transition:1.3s ease;
+
+    z-index:2;
+}
+
+/* Hover движение */
+
+.card:hover{
+    transform:translateY(-5px) scale(1.02);
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+/* Текст */
+
+h1{
+    font-family:"Playfair Display",serif;
+    font-size:90px;
+    margin:0;
+}
+
+.subtitle{
+    font-family:"Playfair Display",serif;
+    font-size:30px;
+    margin-bottom:30px;
+}
+
+.text{
+    font-size:18px;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.invite{
+    margin-top:25px;
+    padding:18px;
+    background:#ffe6f2;
+    border-radius:16px;
+    font-weight:600;
+}
+
+/* Цветы */
+
+.flowers{
+    position:absolute;
+    font-size:50px;
+    animation:float 6s infinite ease-in-out;
+}
+
+.f1{top:-20px;left:-20px;}
+.f2{bottom:-20px;right:-20px;animation-delay:2s;}
+
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-18px)}
+    100%{transform:translateY(0)}
+}
+
+/* Падающие блёстки */
+
+.sparkle{
+    position:fixed;
+    top:-30px;
+    font-size:22px;
+    animation:sparkleFall linear infinite;
+    pointer-events:none;
+}
+
+@keyframes sparkleFall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+@media(max-width:600px){
+    h1{font-size:65px;}
+    .card{padding:40px 20px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openCard()"></div>
+
+<div class="card" id="card">
+
+    <div class="flowers f1">🌸</div>
+    <div class="flowers f2">🌷</div>
+
+    <h1>8</h1>
+    <div class="subtitle">МАРТА</div>
+
+    <div class="text">
+        Дорогие наши коллеги!<br><br>
+        Мужской коллектив от всей души поздравляет вас<br>
+        с Международным женским днём!<br>
+        Желаем весеннего настроения, вдохновения,<br>
+        гармонии и счастья!
+    </div>
+
+    <div class="invite">
+        Приглашаем вас 6 марта 2026 года в 11:00<br>
+        в комнату отдыха для праздничного поздравления!
+    </div>
+
+    <div style="margin-top:35px;font-style:italic;">
+        С уважением,<br>
+        Мужской коллектив
+    </div>
+
+    <audio id="music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/10/10/audio_0b7b8e6c7c.mp3?filename=romantic-classical-piano-115869.mp3">
+    </audio>
+
+</div>
+
+<script>
+
+/* Открытие */
+
+function openCard(){
+
+    document.querySelector(".envelope").classList.add("open");
+
+    setTimeout(()=>{
+        document.querySelector(".envelope").style.display="none";
+        document.getElementById("card").classList.add("show");
+    },900);
+
+    createSparkles();
+
+    let music=document.getElementById("music");
+    music.play().catch(()=>{});
+}
+
+/* Блёстки */
+
+function createSparkles(){
+
+    const icons=["✨","💫","🌟","🌸","❀"];
+
+    for(let i=0;i<40;i++){
+
+        let sp=document.createElement("div");
+        sp.className="sparkle";
+
+        sp.innerText=icons[Math.floor(Math.random()*icons.length)];
+
+        sp.style.left=Math.random()*100+"vw";
+        sp.style.animationDuration=(4+Math.random()*6)+"s";
+        sp.style.fontSize=(16+Math.random()*20)+"px";
+
+        document.body.appendChild(sp);
+
+        setTimeout(()=>sp.remove(),12000);
+    }
+}
+
+</script>
+
+</body>
+</html>
